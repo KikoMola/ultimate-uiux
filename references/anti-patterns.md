@@ -15,8 +15,11 @@ These scream "vibecoded" louder than anything else. Never produce them, not even
      background ~10–15%, not saturated, sentence case). Never a colored stripe.
    - If cards are really needed: a neutral surface, one radius, a hairline border *or* a soft shadow,
      and no colored edges.
+   - In Tailwind, the tell is `border-l-4 border-amber-500 bg-amber-50` + `uppercase font-bold`
+     badge. The fix: `rounded-xl border bg-surface p-6` (see `components.md` → Cards).
 2. **Two-tone headings**: half of the heading in the accent color ("Claude gift card: *what exists
-   today*" in green). The heading is one color. Hierarchy comes from size and position.
+   today*" in green), or a gradient word (`bg-linear-to-r … bg-clip-text text-transparent`). The
+   heading is one color. Hierarchy comes from size and position.
 3. **The native `<select>`**: an arrow glued to the right edge, and a gray dropdown without radius,
    padding or animation. See `forms.md` → Select.
 4. **Layout shift when a form error appears.** See `forms.md` → Errors without layout shift.
@@ -29,11 +32,11 @@ These scream "vibecoded" louder than anything else. Never produce them, not even
 | Random 13px, 17px, 22px gaps | 8-point grid with spacing tokens only | `layout-spacing.md` → 8-point grid |
 | Nine different font sizes on one page | Type scale with ratio 1.25 and at most 5 sizes | `typography.md` → Type scale |
 | Color everywhere, plus the purple gradient | Neutral grays plus one accent, used only for actions | `color.md` |
-| Pale gray text that "looks elegant" and nobody can read; white text on a bright accent | Every text ≥4.5:1 (WCAG AA), checked with `scripts/contrast.mjs` | `color.md` → Contrast ratio |
+| Pale gray text that "looks elegant" and nobody can read (`text-gray-400`); white text on a bright accent | Every text ≥4.5:1 (WCAG AA), checked with `scripts/contrast.mjs` | `color.md` → Contrast ratio |
 | Bold 700 headings everywhere; italic headings or one italic serif word in the hero | 400 for text, 400–500 for headings, headings always upright | `typography.md` → Weights & style |
 | Card titles as big as section titles | Heading size follows nesting: page > section > card; card text and button labels 1px smaller | `typography.md` → Heading levels |
 | Three or four font families | One sans for text, one family for all headings | `typography.md` → Font families |
-| A single word alone on the last line of a heading | `text-wrap: balance` | `typography.md` → Line breaks |
+| A single word alone on the last line of a heading | `text-balance` | `typography.md` → Line breaks |
 | Big headings with default letter-spacing and loose line height | Tighter spacing and line height as size grows | `typography.md` → Letter-spacing & line height |
 | Decorative eyebrow labels, badges and duplicate buttons | Remove them (see Restraint) | below |
 | Stock photos, AI illustrations, 3D blobs, emoji as icons | Real, high-quality photos or no image | below → Imagery |
@@ -51,6 +54,31 @@ These scream "vibecoded" louder than anything else. Never produce them, not even
 | Placeholder used as the label | A visible label above the input | `forms.md` → Field anatomy |
 | Bouncy dialogs and menus | Crisp ease-out, no overshoot | `motion.md` → Baseline defaults |
 | Truncating file names at the end | Truncate in the middle and keep the extension | `typography.md` → Truncation |
+
+## Tailwind tells
+Classes that show up in almost every AI-generated Tailwind UI. Seeing several of them together is the
+fastest way to spot it.
+
+| ❌ Tell | Why it's wrong | ✅ Instead |
+|---|---|---|
+| `bg-linear-to-r from-purple-500 to-blue-500` (or `bg-gradient-to-r` in v3) | The AI gradient | `bg-accent` on the one primary action, neutrals elsewhere |
+| `bg-clip-text text-transparent` on a heading word | Two-tone heading | One color: `text-fg` |
+| `border-l-4 border-{color}-500` on cards | "Claude card" | `rounded-xl border bg-surface` |
+| `text-gray-400` / `text-slate-400` on white | 2.6:1, fails contrast | `text-muted` (checked) or `text-gray-500` at least |
+| `text-white` on `bg-teal-500`, `bg-emerald-500`, `bg-amber-400`… | Fails 4.5:1 | Dark text on bright accents, or a darker shade |
+| `text-4xl font-bold` / `font-extrabold` headings | Weight shouting | A scale step + `font-medium` |
+| `text-xs uppercase tracking-widest text-purple-600` above every section | Decorative eyebrow | Remove it; keep functional `section-label`s only |
+| `rounded-xl` on the card **and** on the button inside | Not concentric | Child one step smaller (`rounded-lg` in `rounded-xl p-1`) |
+| `shadow-lg` + `border` + `ring` + gradient on one card | Every effect at once | One of them: `border` *or* `shadow-sm` |
+| `hover:-translate-y-1 hover:shadow-xl` on every card | Floaty, distracting | `hover:bg-subtle` only on clickable cards |
+| `transition-all duration-300` everywhere | Animates layout, sluggish | `transition` (150ms) on what actually changes |
+| `animate-bounce`, `animate-pulse` on CTAs | Toy-like, endless motion | Static; one `animate-confirm` after an action |
+| `border-b` on every row, plus a container `border` | Doubled lines | `divide-y divide-divider` on the parent |
+| `border-gray-200` / `border-gray-300` dividers | Too strong, don't adapt to the surface | `border-divider` (8% alpha) |
+| `p-5 gap-7 mt-[22px] text-[17px]` | Off the grid and the scale | Even spacing steps and the 5 type sizes |
+| `focus:outline-none` with no replacement | Invisible keyboard focus | `focus-ring` |
+| `<select class="border rounded p-2">` | Native select look | Custom trigger + listbox (`forms.md`) |
+| Emoji in headings and buttons (🚀 ✨ 🎉) | Emoji as icons | One icon set (Lucide, Phosphor) at `size-4`/`size-5` |
 
 ## Restraint
 Restraint means **choosing what not to add**. Adding every known effect is exactly what makes UI look

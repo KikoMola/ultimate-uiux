@@ -1,0 +1,116 @@
+/*
+ * Glass and metal materials as Tailwind v4 utilities (optional).
+ * Import after theme.css only if the product uses them:
+ *
+ *   @import "./materials.css";
+ *
+ * Then: <nav class="glass-frosted rounded-2xl">…</nav>
+ *
+ * They're seasoning: one or two places per product, never everywhere.
+ * See references/surfaces.md for when to use each one.
+ * Hex colors with 8 digits are #RRGGBBAA (the last 2 digits are the opacity).
+ */
+
+/* 01 Clear: blur 2 · tint 4% */
+@utility glass-clear {
+  background: #FFFFFF0A;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border: 1px solid #FFFFFFB3;
+  box-shadow: inset 0 1px 0 #FFF;
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 02 Frosted: blur 24 · tint 35%. The default choice */
+@utility glass-frosted {
+  background: #FFFFFF59;
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid #FFFFFF8C;
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 03 Liquid: blur 4 · saturate 180% */
+@utility glass-liquid {
+  background: #FFFFFF0F;
+  -webkit-backdrop-filter: blur(4px) saturate(180%);
+  backdrop-filter: blur(4px) saturate(180%);
+  box-shadow:
+    inset 0 2px 1px #FFFFFFE6,
+    inset 0 -2px 1px #FFFFFF59,
+    inset 0 0 28px #FFFFFF59;
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 04 Satin: blur 48 · tint 55% */
+@utility glass-satin {
+  background: #FAF9F68C;
+  -webkit-backdrop-filter: blur(48px);
+  backdrop-filter: blur(48px);
+  border: 1px solid #FFFFFF66;
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 05 Smoked: blur 16 · tint 45% */
+@utility glass-smoked {
+  background: #14141373;
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid #FFFFFF24;
+  @media (prefers-reduced-transparency: reduce) {
+    background: #141413; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 06 Tinted: blur 18 · tint 22% of the accent (the "amber" recipe, with your brand color) */
+@utility glass-tinted {
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid #FFFFFF59;
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 07 Pearl: blur 28 · soft sheen */
+@utility glass-pearl {
+  background: linear-gradient(140deg, #FFFFFFA6, #ECE8F459 45%, #E8F2EE73);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--color-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 08 Obsidian: blur 10 · dark gloss (white glare at the top fading into black glass) */
+@utility glass-obsidian {
+  background: linear-gradient(165deg, #FFFFFF29, #0A0A0AB8 40%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 #FFFFFF59;
+  @media (prefers-reduced-transparency: reduce) {
+    background: #0A0A0A; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* 09 Chrome: 5 reflective bands (alternating light/dark = polished reflection) */
+@utility metal-chrome {
+  background: linear-gradient(180deg, #F7F7F5, #9C9B97 36%, #EDEDEA 50%, #55544F 64%, #D4D3CF);
+  box-shadow: inset 0 1px 0 #FFF;
+}
+
+/* 10 Aluminium: brushed + anodised (fine vertical lines over a soft gradient) */
+@utility metal-aluminium {
+  background:
+    repeating-linear-gradient(90deg, #FFFFFF14 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #D9D9D6, #B7B6B2 55%, #CFCECA);
+}

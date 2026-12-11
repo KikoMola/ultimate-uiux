@@ -1,0 +1,217 @@
+/*
+ * Ultimate UI theme for Tailwind CSS v4.
+ *
+ * Every rule of the skill (type scale, palette, easing, motion) as Tailwind tokens, so the
+ * utilities are already "correct" and the defaults can't drift. Copy this file into the project
+ * and import it right after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "./theme.css";
+ *
+ * In a project that already has its own tokens, don't add a second system: map the rules onto the
+ * existing tokens and borrow only what's missing (easing, keyframes, utilities).
+ *
+ * Colors switch with the `.dark` class on <html>. The tokens change value, so components never
+ * need `dark:` for them. To follow the OS instead, see the note at the end of the file.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant reduce-transparency (@media (prefers-reduced-transparency: reduce));
+
+@theme {
+  /* ---------- Type scale: ratio 1.25, at most 5 sizes ----------
+     The reset removes Tailwind's default sizes (text-xs, text-3xl…), so only the scale exists.
+     Each size carries its own line height and letter-spacing: bigger = tighter. */
+  --text-*: initial;
+  --text-sm: 0.8rem;            /* 12.8px  labels, table headers, captions, metadata */
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;            /* 16px    body, inputs, most of the UI */
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem;           /* 20px    card titles, subheadings */
+  --text-lg--line-height: 1.4;
+  --text-lg--letter-spacing: -0.005em;
+  --text-xl: 1.5625rem;         /* 25px    section headings */
+  --text-xl--line-height: 1.25;
+  --text-xl--letter-spacing: -0.015em;
+  --text-2xl: 1.953125rem;      /* 31px    page title */
+  --text-2xl--line-height: 1.2;
+  --text-2xl--letter-spacing: -0.02em;
+
+  /* Contextual 1px offsets: refinements of `base`, not new steps */
+  --text-card: 0.9375rem;       /* 15px    body text inside cards */
+  --text-card--line-height: 1.5;
+  --text-button: 0.9375rem;     /* 15px    button labels */
+  --text-button--line-height: 1.25;
+
+  /* Landing heroes only, above the scale */
+  --text-display: clamp(2.5rem, 4vw + 1rem, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+
+  --tracking-label: 0.08em;     /* small UPPERCASE labels */
+
+  /* ---------- Font families: one sans, one heading family (can be the same) ---------- */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* ---------- Color: neutrals + one accent (light values; dark ones below) ----------
+     Every text/background pair is checked with scripts/contrast.mjs (WCAG AA).
+     Uncomment the next line for strict mode: Tailwind's palette (blue-500, gray-400…)
+     disappears and only these tokens remain. */
+  /* --color-*: initial; --color-white: #fff; --color-black: #000; */
+  --color-canvas: #FFFFFF;      /* page background */
+  --color-surface: #FAFAFA;     /* cards, panels, popovers */
+  --color-fg: #0A0A0A;          /* primary text            19.8:1 on canvas */
+  --color-muted: #6B6B6B;       /* secondary text, placeholders  5.3:1 canvas, 5.1:1 surface */
+  --color-subtle: #0000000D;    /* hover / highlighted fill, secondary buttons (5%) */
+  --color-divider: #00000014;   /* hairlines (8%): decoration, no contrast requirement */
+  --color-input: #8A8A8A;       /* input borders            3.5:1 (UI parts need 3:1) */
+  --color-accent: #0F766E;      /* primary actions, active states, focus ring, links */
+  --color-accent-hover: #115E59;
+  --color-on-accent: #FFFFFF;   /* text on accent           5.5:1 */
+  --color-danger: #DC2626;      /* 4.8:1 */
+  --color-success: #15803D;     /* 5.0:1 */
+  --color-warning: #B45309;     /* 5.0:1 */
+
+  /* ---------- Elevation ---------- */
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  /* ---------- Easing: replaces Tailwind's curves, so ease-out / ease-in / ease-in-out are these ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* entering */
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);       /* exiting */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* moving on screen from A to B */
+  --default-transition-timing-function: var(--ease-out);
+  --default-transition-duration: 150ms;
+
+  /* ---------- Animations (animate-*) ---------- */
+  --animate-fade-up: fade-up 300ms var(--ease-out) both;           /* list items, with `stagger` */
+  --animate-fade-down: fade-down 150ms var(--ease-out) both;       /* form messages */
+  --animate-dropdown-in: dropdown-in 160ms var(--ease-out);        /* listbox, menus */
+  --animate-pop-in: pop-in 180ms var(--ease-out);                  /* popovers, dialogs */
+  --animate-pop-out: pop-out 120ms var(--ease-in) forwards;        /* exits are shorter */
+  --animate-confirm: confirm 400ms var(--ease-out);                /* pulse to confirm */
+  --animate-ring: ring 500ms var(--ease-out);                      /* ring variant of the pulse */
+  --animate-shake: shake 300ms var(--ease-in-out);                 /* error */
+  --animate-rise: rise 600ms var(--ease-out) both;                 /* line reveal behind a mask */
+  --animate-wipe: wipe 700ms var(--ease-in-out) both;              /* image reveal */
+
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes fade-down { from { opacity: 0; transform: translateY(-4px); } }
+  @keyframes dropdown-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(0.95); } }
+  @keyframes pop-out { to { opacity: 0; transform: scale(0.95); } }
+  @keyframes confirm { 50% { transform: scale(1.05); } }
+  @keyframes ring {
+    from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 50%, transparent); }
+    to { box-shadow: 0 0 0 10px transparent; }
+  }
+  @keyframes shake {
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes rise { from { transform: translateY(100%); } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+
+/* ---------- Dark values (all pairs AA) ---------- */
+@layer base {
+  :root { color-scheme: light; }
+  .dark {
+    color-scheme: dark;
+    --color-canvas: #0A0A0A;
+    --color-surface: #141414;
+    --color-fg: #EDEDED;          /* 16.9:1 */
+    --color-muted: #8F8F8F;       /* 6.1:1 canvas, 5.7:1 surface */
+    --color-subtle: #FFFFFF0F;    /* 6% */
+    --color-divider: #FFFFFF14;   /* 8% */
+    --color-input: #FFFFFF5C;     /* 3.3:1 */
+    --color-accent: #14B8A6;      /* 8:1 as text on canvas */
+    --color-accent-hover: #2DD4BF;
+    --color-on-accent: #0A0A0A;   /* 8:1 (white on this teal is 2.5:1 and fails) */
+    --color-danger: #F87171;
+    --color-success: #4ADE80;
+    --color-warning: #FBBF24;
+    --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ---------- Base: fixes for Tailwind v4 defaults that go against the skill ---------- */
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* v4 borders default to currentColor: make a bare `border` / `divide-y` a faint hairline */
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    border-color: var(--color-divider);
+  }
+
+  /* v4 placeholders are currentColor at 50%, which can fail contrast */
+  ::placeholder { color: var(--color-muted); opacity: 1; }
+
+  /* v4 buttons use cursor: default */
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) { cursor: pointer; }
+
+  /* Headings: one family, 500 at most, upright, balanced lines. Paragraphs: no orphans */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-style: normal;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+
+  /* Hide the inconsistent native clear button of type="search" */
+  input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+
+  /* Reduced motion: movement becomes (almost) instant */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+/* Visible focus ring in the accent color: `focus-ring` on every interactive element */
+@utility focus-ring {
+  outline-offset: 2px;
+  &:focus-visible { outline: 2px solid var(--color-accent); }
+}
+
+/* Section label / table header: 12.8px, uppercase, letter-spaced, muted */
+@utility section-label {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-muted);
+}
+
+/* Stagger: <li class="animate-fade-up stagger" style="--i: 3">. Caps at 8 items (320ms) */
+@utility stagger {
+  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
+}
+
+/* Concentric radius from the parent's --r (radius), --b (border) and --p (padding),
+   with a floor at half the outer radius. See references/surfaces.md */
+@utility rounded-concentric {
+  border-radius: max(calc(var(--r) - var(--b, 0px) - var(--p)), calc(var(--r) / 2));
+}
+
+/*
+ * Follow the OS instead of a .dark class: replace the custom variant at the top with
+ *   @custom-variant dark (@media (prefers-color-scheme: dark));
+ * and wrap the `.dark { … }` block above in
+ *   @media (prefers-color-scheme: dark) { :root { … } }
+ */
